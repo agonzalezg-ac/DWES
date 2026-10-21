@@ -16,11 +16,13 @@ header('Content-Type: text/html; charset=utf-8');
         <button type="submit">Enviar</button>
     </form>
     <?php
-    $edad = $_POST['edad'] ?? '';
-    if (!filter_var($edad, FILTER_VALIDATE_INT, ["options" => ["min_range" => 18, "max_range" => 99]])) {
-        echo "Edad no válido.";
-    } else {
-        echo "Edad correcta.";
+    if (isset($_POST['edad'])) {
+        $edad = $_POST['edad'] ?? '';
+        if (!filter_var($edad, FILTER_VALIDATE_INT, ["options" => ["min_range" => 18, "max_range" => 99]])) {
+            echo "Edad no válido.";
+        } else {
+            echo "Edad correcta.";
+        }
     }
     ?>
 </body>

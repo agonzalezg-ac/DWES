@@ -16,11 +16,13 @@ header('Content-Type: text/html; charset=utf-8');
         <button type="submit">Enviar</button>
     </form>
     <?php
-    $email = $_POST['email'] ?? '';
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        echo "Email no válido.";
-    } else {
-        echo "Email correcto.";
+    if (isset($_POST['email'])) {
+        $email = $_POST['email'] ?? '';
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            echo "Email no válido.";
+        } else {
+            echo "Email correcto.";
+        }
     }
     ?>
 </body>
