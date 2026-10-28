@@ -7,12 +7,16 @@
 <body>
     <?php
     header('Content-Type: text/html; charset=utf-8');
-    $numero = 0;
-    $resultado = 1 / $numero;
-    print "Resultado: $resultado";
-    print "Suma 2 valores";
-    $a = $b - 1;
-    print "$a";
+    function ejemplo($n)
+    {
+        if ($n = 0) {
+            return 1;
+        }
+        echo $n;
+        ejemplo($n - 1);
+        echo $n;
+    }
+    ejemplo(3);
     ?>
 </body>
 

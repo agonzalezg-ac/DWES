@@ -1,73 +1,77 @@
 <?php
 // ===== RESTAURANTE "EL FUNCIONARIO" =====
 // --- Cuenta con propina (por defecto, 10%) ---
+function conPropina($cuenta, $propina = 0.10)
+{
+    $total = $cuenta + ($cuenta * $propina);
+    return $total;
+}
 $cuenta1 = 40;
-$total1 = $cuenta1 + ($cuenta1 * 0.10);
-echo "Mesa 1: " . $total1 . " €<br>";
+echo "Mesa 1: " . conPropina($cuenta1) . " €<br>";
 $cuenta2 = 85;
-$total2 = $cuenta2 + ($cuenta2 * 0.10);
-echo "Mesa 2: " . $total2 . " €<br>";
+echo "Mesa 2: " . conPropina($cuenta2) . " €<br>";
 $cuenta3 = 120;
-$total3 = $cuenta3 + ($cuenta3 * 0.15);
-echo "Mesa 3 (servicio especial): " . $total3 . " €<br>";
+echo "Mesa 3 (servicio especial): " . conPropina($cuenta3, 0.15) . " €<br>";
 echo "<hr>";
 // --- Menú del día (el postre por defecto es flan) ---
-echo "Menú: sopa, pollo y flan<br>";
-echo "Menú: ensalada, merluza y flan<br>";
-echo "Menú: lentejas, ternera y helado<br>";
+function menu($primero, $segundo, $postre = "flan")
+{
+    return "Menú: " . $primero . ", " . $segundo . " y " . $postre . "<br>";
+}
+echo menu("sopa", "pollo");
+echo menu("ensalada", "merluza");
+echo menu("lentejas", "ternero", "helado");
 echo "<hr>";
 // --- Ventas: mínimo y máximo de tres días ---
+function minMax($a, $b, $c)
+{
+    $min = $a;
+    $max = $a;
+    if ($b < $min) {
+        $min = $b;
+    }
+    if ($c < $min) {
+        $min = $c;
+    }
+    if ($b > $max) {
+        $max = $b;
+    }
+    if ($c > $max) {
+        $max = $c;
+    }
+    return [$min, $max];
+}
 $lunes = 300;
 $martes = 450;
 $miercoles = 280;
-$min1 = $lunes;
-$max1 = $lunes;
-if ($martes < $min1) {
-    $min1 = $martes;
-}
-if ($miercoles < $min1) {
-    $min1 = $miercoles;
-}
-if ($martes > $max1) {
-    $max1 = $martes;
-}
-if ($miercoles > $max1) {
-    $max1 = $miercoles;
-}
-echo "Semana 1 - Mínimo: " . $min1 . " - Máximo: " . $max1 . "<br>";
+$array1 = minMax($lunes, $martes, $miercoles);
+echo "Semana 1 - Mínimo: " . $array1[0] . " - Máximo: " . $array1[1] . "<br>";
 $jueves = 500;
 $viernes = 320;
 $sabado = 610;
-$min2 = $jueves;
-$max2 = $jueves;
-if ($viernes < $min2) {
-    $min2 = $viernes;
-}
-if ($sabado < $min2) {
-    $min2 = $sabado;
-}
-if ($viernes > $max2) {
-    $max2 = $viernes;
-}
-if ($sabado > $max2) {
-    $max2 = $sabado;
-}
-echo "Semana 2 - Mínimo: " . $min2 . " - Máximo: " . $max2 . "<br>";
+$array2 = minMax($jueves, $viernes, $sabado);
+echo "Semana 2 - Mínimo: " . $array2[0] . " - Máximo: " . $array2[1] . "<br>";
 echo "<hr>";
 // --- Mesas ocupadas ---
+function ocuparMesa(&$mesas)
+{
+    $mesas++;
+}
 $mesas = 0;
-$mesas = $mesas + 1;
-$mesas = $mesas + 1;
-$mesas = $mesas + 1;
+ocuparMesa($mesas);
+ocuparMesa($mesas);
+ocuparMesa($mesas);
 echo "Mesas ocupadas: " . $mesas . "<br>";
 echo "<hr>";
 // --- Happy hour: descuento global en bebidas ---
+function precioBebida($precio)
+{
+    global $descuentoBebida;
+    return $precio - ($precio * $descuentoBebida);
+}
 $descuentoBebida = 0.20;
-$bebida1 = 5 - (5 * $descuentoBebida);
-echo "Cerveza: " . $bebida1 . " €<br>";
-$bebida2 = 8 - (8 * $descuentoBebida);
-echo "Vino: " . $bebida2 . " €<br>";
+echo "Cerveza: " . precioBebida(5) . " €<br>";
+echo "Vino: " . precioBebida(8) . " €<br>";
 $descuentoBebida = 0.50; // última hora
-$bebida3 = 5 - (5 * $descuentoBebida);
-echo "Cerveza (última hora): " . $bebida3 . " €<br>";
+echo "Cerveza (última hora): " . precioBebida(5) . " €<br>";
 ?>
