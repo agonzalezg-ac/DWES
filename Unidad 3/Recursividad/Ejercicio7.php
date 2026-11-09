@@ -1,11 +1,16 @@
 <?php
 function esPalindromo($s)
 {
-    $texto = $s;
-    if (strlen($s) <= 0) {
-        return $s;
+    if (strlen($s) <= 1) {
+        return true;
     }
-    return substr($s, -1) . esPalindromo(substr($s, 0, -1));
+
+    if ($s[0] !== $s[strlen($s) - 1]) {
+        return false;
+    }
+
+    return esPalindromo(substr($s, 1, -1));
 }
-echo esPalindromo("php");
+
+echo esPalindromo("reconocer") ? "true" : "false";
 ?>
