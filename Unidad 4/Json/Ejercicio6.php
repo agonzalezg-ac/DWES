@@ -11,28 +11,31 @@ $error = '';
 $productoSeleccionado = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $carritoValido = false;
+
     if (isset($_POST['carrito']) && is_string($_POST['carrito'])) {
         $carritoRecibido = json_decode($_POST['carrito'], true);
+        $carritoValido = json_last_error() === JSON_ERROR_NONE && is_array($carritoRecibido);
 
-        if (json_last_error() === JSON_ERROR_NONE && is_array($carritoRecibido)) {
+        if ($carritoValido) {
             foreach ($carritoRecibido as $producto => $cantidad) {
-                if (!is_string($producto) || !in_array($producto, $productos, true)) {
-                    $error = 'El carrito contiene un producto no válido.';
-                    break;
-                }
-
-                if (!is_int($cantidad) || $cantidad < 1) {
-                    $error = 'El carrito contiene una cantidad no válida.';
+                if (!is_string($producto)
+                    || !in_array($producto, $productos, true)
+                    || !is_int($cantidad)
+                    || $cantidad < 1
+                ) {
+                    $carritoValido = false;
                     break;
                 }
 
                 $carrito[$producto] = $cantidad;
             }
-        } else {
-            $error = 'No se pudo leer el contenido del carrito.';
         }
-    } else {
-        $error = 'No se recibió el contenido del carrito.';
+    }
+
+    if (!$carritoValido) {
+        $carrito = [];
+        $error = 'Datos no válidos';
     }
 
     $productoSeleccionado = isset($_POST['producto']) && is_string($_POST['producto'])
